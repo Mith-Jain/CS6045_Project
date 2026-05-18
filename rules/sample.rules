@@ -1,0 +1,18 @@
+# AdaptSwitch sample rule file
+# Format: src_ip/prefix dst_ip/prefix proto src_port dst_port priority action out_port
+# Use 0 for wildcard ports, * for wildcard proto, 0/0 for wildcard IP
+
+# Drop all SSH inbound
+0.0.0.0/0 10.0.0.0/8 6 0 22 200 DROP 0
+
+# Forward HTTP from anywhere to server subnet → port 1
+0.0.0.0/0 192.168.1.0/24 6 0 80 100 FORWARD 1
+
+# Forward HTTPS from anywhere to server subnet → port 1
+0.0.0.0/0 192.168.1.0/24 6 0 443 100 FORWARD 1
+
+# Forward DNS (UDP) → port 2
+0.0.0.0/0 8.8.8.8/32 17 0 53 150 FORWARD 2
+
+# Default forward-all (lowest priority) → port 0
+0.0.0.0/0 0.0.0.0/0 * 0 0 1 FORWARD 0
